@@ -1,0 +1,179 @@
+{
+  "source": "https://download.lineageos.org/api/v2/devices/dodge/builds",
+  "url": "https://mirrorbits.lineageos.org/full/dodge/20261222/lineage-24.0-20261222-nightly-dodge-signed.zip",
+  "bytes": 3191353995,
+  "sha256": "7e27362a378f0d5971ac0c696f2db95e89ee530e31d095bb255b5f17b928b4d5",
+  "metadata": {
+    "post-build": "OnePlus/CPH2653EEA/OP5D55L1:16/BP2A.250605.015/V.R4T3.3a5f42a-1481288-1481284:user/release-keys",
+    "post-build-incremental": "1f1c88cf98",
+    "post-sdk-level": "37",
+    "post-security-patch-level": "2026-12-01",
+    "post-timestamp": "1797923819",
+    "pre-device": "OP5D0DL1,OP5D55L1"
+  },
+  "partitions": [
+    "abl",
+    "aop",
+    "aop_config",
+    "bluetooth",
+    "boot",
+    "cpucp",
+    "cpucp_dtb",
+    "devcfg",
+    "dsp",
+    "dtbo",
+    "engineering_cdt",
+    "featenabler",
+    "hyp",
+    "imagefv",
+    "init_boot",
+    "keymaster",
+    "modem",
+    "odm",
+    "oplus_sec",
+    "pdp",
+    "pdp_cdb",
+    "product",
+    "pvmfw",
+    "qupfw",
+    "recovery",
+    "shrm",
+    "soccp_dcd",
+    "soccp_debug",
+    "splash",
+    "spuservice",
+    "system",
+    "system_dlkm",
+    "system_ext",
+    "tz",
+    "uefi",
+    "uefisecapp",
+    "vbmeta",
+    "vbmeta_system",
+    "vbmeta_vendor",
+    "vendor",
+    "vendor_boot",
+    "vendor_dlkm",
+    "xbl",
+    "xbl_config",
+    "xbl_ramdump"
+  ],
+  "firmware": {
+    "abl.img": {
+      "bytes": 278528,
+      "sha256": "144f47a1581aed0ccc03facc53568b1ff2d90e8f45a89bfa5260bdb62fd3b39f"
+    },
+    "aop.img": {
+      "bytes": 372736,
+      "sha256": "8bb3d6ed64fca259cb641dbd34bab03c5e06085c9af04755812e1c4dc2a4e157"
+    },
+    "aop_config.img": {
+      "bytes": 32768,
+      "sha256": "13d6dae1cc75bb26a796a4741e5716d3de6996a07387e909ca30437e3c1c4da5"
+    },
+    "bluetooth.img": {
+      "bytes": 5500928,
+      "sha256": "f13d57f68d7791369cedf333a17eb31ae84a09a1af3b8fcfe872ad766b0ea965"
+    },
+    "cpucp.img": {
+      "bytes": 319488,
+      "sha256": "7d33594db2af3ac7018aac8e2e8bc2baf82dcc286330ea6a8afa15e47445cda1"
+    },
+    "cpucp_dtb.img": {
+      "bytes": 16384,
+      "sha256": "8534f5447ca975bcc3e190fb67a3924ef20d98331e9979081a465d611ebf0d2c"
+    },
+    "devcfg.img": {
+      "bytes": 61440,
+      "sha256": "fa4d5783bb4468b28c29f5ee4ca12b0034d6cd1a56ac413e7bc795b7f1fcff31"
+    },
+    "dsp.img": {
+      "bytes": 67108864,
+      "sha256": "2d53259c489d339a4cc384ff42f88489ab7ad96ff537ed70f09f3b4680b641f7"
+    },
+    "engineering_cdt.img": {
+      "bytes": 1048576,
+      "sha256": "e093d47b6274d56cfb58ac4690995fd6f2e6926f6f26495cc234f8c6593fbfc7"
+    },
+    "featenabler.img": {
+      "bytes": 106496,
+      "sha256": "596ccec627c621cfd09b1dbaecaf80e9e0abaa5d797254633a658021268306fe"
+    },
+    "hyp.img": {
+      "bytes": 1744896,
+      "sha256": "36c8b16004b6854f566c1d638c1f783936528c691179b564ea2bf48596ec7b75"
+    },
+    "imagefv.img": {
+      "bytes": 114688,
+      "sha256": "cf6cc5413f9e6af5a026a818f37dba2ee50bbda4a80555679f89f560ebe953bd"
+    },
+    "keymaster.img": {
+      "bytes": 458752,
+      "sha256": "00a07299d7e3c6130a0e532ada767e832e2a9545af9eec8e648938af961f10af"
+    },
+    "modem.img": {
+      "bytes": 248852480,
+      "sha256": "13b6b8a46f032f3dd4540385918649097866bb67128d6bcdbe35e4f480518cb1"
+    },
+    "oplus_sec.img": {
+      "bytes": 991232,
+      "sha256": "19406037b9077ef8cfca58accdb01a53b64b0d793da70013db52972a5a65938d"
+    },
+    "pdp.img": {
+      "bytes": 212992,
+      "sha256": "016cd6417c7a05097e6f728741bd0794943af305ad3a54e020397f1c886662b6"
+    },
+    "pdp_cdb.img": {
+      "bytes": 16384,
+      "sha256": "aec4a7c6d5127adeb264ad755832f4147b5a5323819ada0470f5c140ffb3b3db"
+    },
+    "qupfw.img": {
+      "bytes": 65536,
+      "sha256": "adda428478f2e1fced95f5bbbc793756b8d463d49828e4bad08bd94caa5d8e79"
+    },
+    "shrm.img": {
+      "bytes": 151552,
+      "sha256": "5ddaee4cdc862b072e28a945f5b33f432bf3dec972edf91d19b8a9ccddddfd69"
+    },
+    "soccp_dcd.img": {
+      "bytes": 20480,
+      "sha256": "ab7717ab06a409746ad214de69600da0817c64565439db070ba236d3da62c021"
+    },
+    "soccp_debug.img": {
+      "bytes": 147456,
+      "sha256": "199b2e587b025ab2a8bb41c28b4584f1931dcd367678a8e295981db2a8f81666"
+    },
+    "splash.img": {
+      "bytes": 15073280,
+      "sha256": "94ab315f5f6558ecbaee0e7d61be326fc3f8d060f70331ded2a2fa867d3c964d"
+    },
+    "spuservice.img": {
+      "bytes": 94208,
+      "sha256": "cbc8007b9d19674dfc839688c7e650e1c8e9be8feb07ec3d556029ea4082c28b"
+    },
+    "tz.img": {
+      "bytes": 4173824,
+      "sha256": "a4fda5cdcb0275b3f71c8fbf5c9b68f279468d31c6aa625749bcbcda14a2e711"
+    },
+    "uefi.img": {
+      "bytes": 2797568,
+      "sha256": "c750dd44caae843cb6a3094a6719418420930bcb07846fa9c2d38ed657ccdc9e"
+    },
+    "uefisecapp.img": {
+      "bytes": 204800,
+      "sha256": "2dad4cf2888869a5b6843294e8307501ae396003ef1a32b97a74315efbc3d38b"
+    },
+    "xbl.img": {
+      "bytes": 1191936,
+      "sha256": "de8c95e42d1ca2c15d05646d70ab5d21020ac6696ba7425a06153f31ac4b7d3d"
+    },
+    "xbl_config.img": {
+      "bytes": 360448,
+      "sha256": "59a3dbd704f089e30e6587eecce6daceca6b7a300c9daedd9a3f1d608b07fc68"
+    },
+    "xbl_ramdump.img": {
+      "bytes": 884736,
+      "sha256": "7900c81ea20426e0cf35c216724244a01f073e7f80e82063cc15e7b313822d7e"
+    }
+  }
+}

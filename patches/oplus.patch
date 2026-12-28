@@ -1,0 +1,10 @@
+diff --git a/sepolicy/qti/SEPolicy.mk b/sepolicy/qti/SEPolicy.mk
+index 8ab3d0b843d69ab5ea730ecaba2a0f264643095a..1d7ab699d03e6b30546dd008ea9d01edca1165a8 100644
+--- a/sepolicy/qti/SEPolicy.mk
++++ b/sepolicy/qti/SEPolicy.mk
+@@ -29,4 +29,4 @@ SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
+     hardware/oplus/sepolicy/qti/public/common-um
+ endif
+ 
+-include device/lineage/sepolicy/libperfmgr/sepolicy.mk
++include device/voltage/sepolicy/libperfmgr/sepolicy.mk

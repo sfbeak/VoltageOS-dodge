@@ -1,0 +1,2028 @@
+diff --git a/accessories/aidl/Android.bp b/accessories/aidl/Android.bp
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b6729240910f3334f6f53b16a6cfcd585bc7fdc
+--- /dev/null
++++ b/accessories/aidl/Android.bp
+@@ -0,0 +1,29 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++aidl_interface {
++    name: "vendor.lineage.accessories",
++    vendor_available: true,
++    srcs: ["vendor/lineage/accessories/**/*.aidl"],
++    stability: "vintf",
++    owner: "lineage",
++
++    backend: {
++        cpp: {
++            enabled: false,
++        },
++        java: {
++            sdk_version: "module_current",
++        },
++    },
++    versions_with_info: [
++        {
++            version: "1",
++            imports: [],
++        },
++    ],
++    frozen: true,
++
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/.hash b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/.hash
+new file mode 100644
+index 0000000000000000000000000000000000000000..aee1bfa950a2d118a11677ffe04fdc49e576341c
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/.hash
+@@ -0,0 +1 @@
++e2af4feeb2371e3e22b6b0c796c3d94f95f3fa4d
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryInfo.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..b31addac7ee1f2cc9c58e68564d15938dc683079
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryInfo.aidl
+@@ -0,0 +1,34 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++parcelable AccessoryInfo {
++  String id;
++  vendor.lineage.accessories.AccessoryType type;
++  boolean supportsToggling;
++  vendor.lineage.accessories.AccessoryStatus status;
++  @nullable vendor.lineage.accessories.DataLinkInfo dataLinkInfo;
++  String displayName;
++  @nullable vendor.lineage.accessories.BatteryInfo batteryInfo;
++  @nullable String firmwareVersion;
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryStatus.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..4e04d52fb8d13b364ea0ae2b2ab1e84c6174ea5a
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryStatus.aidl
+@@ -0,0 +1,29 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++enum AccessoryStatus {
++  DISCONNECTED,
++  DISABLED,
++  ENABLED,
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryType.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryType.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..68fa33495570696ee349431c276caf7a5a46d4a3
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/AccessoryType.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++enum AccessoryType {
++  KEYBOARD,
++  ACTIVE_PEN,
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/BatteryInfo.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/BatteryInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..e32338b6d81dbd835f36af5ba5a19c1c78ae721a
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/BatteryInfo.aidl
+@@ -0,0 +1,29 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++parcelable BatteryInfo {
++  vendor.lineage.accessories.BatteryStatus status;
++  int levelPercentage;
++  const int BATTERY_LEVEL_UNKNOWN = (-1) /* -1 */;
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/BatteryStatus.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/BatteryStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..39cd095ffcfad78b7f354c6be9bb99d2f633efd9
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/BatteryStatus.aidl
+@@ -0,0 +1,30 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++enum BatteryStatus {
++  UNKNOWN,
++  CHARGING,
++  DISCHARGING,
++  NOT_CHARGING,
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkInfo.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..fb47086dd7f489f982e48e1641da5be8b0d33cf3
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkInfo.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++parcelable DataLinkInfo {
++  vendor.lineage.accessories.DataLinkType type;
++  String id;
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkStatus.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..158a17bfcb94deb0f0ee12f192a92a2cf25fa240
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkStatus.aidl
+@@ -0,0 +1,29 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++parcelable DataLinkStatus {
++  @nullable String displayName;
++  @nullable vendor.lineage.accessories.BatteryInfo batteryInfo;
++  @nullable String firmwareVersion;
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkType.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkType.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..ad3bcd7709ebba96268e51580279bef39ad2788c
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/DataLinkType.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++enum DataLinkType {
++  BLUETOOTH_LE,
++  USB,
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessories.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessories.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..d79c22d084b7633b6b775657e188e7ab3cd34e91
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessories.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++interface IAccessories {
++  vendor.lineage.accessories.IAccessory[] getAccessories();
++  oneway void setCallback(@nullable vendor.lineage.accessories.IAccessoriesCallback callback);
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessoriesCallback.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessoriesCallback.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..596f74bbaeaeb1a22bfddaa32828ec24e4b11176
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessoriesCallback.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++interface IAccessoriesCallback {
++  oneway void onAccessoryAdded(vendor.lineage.accessories.IAccessory accessory);
++  oneway void onAccessoryRemoved(vendor.lineage.accessories.IAccessory accessory);
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessory.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessory.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..665db8d473a5c762d2eb3eb57fe594f635214741
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessory.aidl
+@@ -0,0 +1,30 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++interface IAccessory {
++  vendor.lineage.accessories.AccessoryInfo getAccessoryInfo();
++  oneway void setCallback(@nullable vendor.lineage.accessories.IAccessoryCallback callback);
++  oneway void setDataLinkStatus(in @nullable vendor.lineage.accessories.DataLinkStatus dataLinkStatus);
++  void setEnabled(boolean enabled);
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessoryCallback.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessoryCallback.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb2965608d38b9b240215db5a09e9461b87aebce
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/1/vendor/lineage/accessories/IAccessoryCallback.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++interface IAccessoryCallback {
++  oneway void onAccessoryInfoUpdated(in vendor.lineage.accessories.AccessoryInfo accessoryInfo);
++  oneway void onRequestDataLinkConnection();
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryInfo.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..b31addac7ee1f2cc9c58e68564d15938dc683079
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryInfo.aidl
+@@ -0,0 +1,34 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++parcelable AccessoryInfo {
++  String id;
++  vendor.lineage.accessories.AccessoryType type;
++  boolean supportsToggling;
++  vendor.lineage.accessories.AccessoryStatus status;
++  @nullable vendor.lineage.accessories.DataLinkInfo dataLinkInfo;
++  String displayName;
++  @nullable vendor.lineage.accessories.BatteryInfo batteryInfo;
++  @nullable String firmwareVersion;
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryStatus.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..4e04d52fb8d13b364ea0ae2b2ab1e84c6174ea5a
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryStatus.aidl
+@@ -0,0 +1,29 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++enum AccessoryStatus {
++  DISCONNECTED,
++  DISABLED,
++  ENABLED,
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryType.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryType.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..68fa33495570696ee349431c276caf7a5a46d4a3
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/AccessoryType.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++enum AccessoryType {
++  KEYBOARD,
++  ACTIVE_PEN,
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/BatteryInfo.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/BatteryInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..e32338b6d81dbd835f36af5ba5a19c1c78ae721a
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/BatteryInfo.aidl
+@@ -0,0 +1,29 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++parcelable BatteryInfo {
++  vendor.lineage.accessories.BatteryStatus status;
++  int levelPercentage;
++  const int BATTERY_LEVEL_UNKNOWN = (-1) /* -1 */;
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/BatteryStatus.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/BatteryStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..39cd095ffcfad78b7f354c6be9bb99d2f633efd9
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/BatteryStatus.aidl
+@@ -0,0 +1,30 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++enum BatteryStatus {
++  UNKNOWN,
++  CHARGING,
++  DISCHARGING,
++  NOT_CHARGING,
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkInfo.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..fb47086dd7f489f982e48e1641da5be8b0d33cf3
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkInfo.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++parcelable DataLinkInfo {
++  vendor.lineage.accessories.DataLinkType type;
++  String id;
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkStatus.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..158a17bfcb94deb0f0ee12f192a92a2cf25fa240
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkStatus.aidl
+@@ -0,0 +1,29 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++parcelable DataLinkStatus {
++  @nullable String displayName;
++  @nullable vendor.lineage.accessories.BatteryInfo batteryInfo;
++  @nullable String firmwareVersion;
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkType.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkType.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..ad3bcd7709ebba96268e51580279bef39ad2788c
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/DataLinkType.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++enum DataLinkType {
++  BLUETOOTH_LE,
++  USB,
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessories.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessories.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..d79c22d084b7633b6b775657e188e7ab3cd34e91
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessories.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++interface IAccessories {
++  vendor.lineage.accessories.IAccessory[] getAccessories();
++  oneway void setCallback(@nullable vendor.lineage.accessories.IAccessoriesCallback callback);
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessoriesCallback.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessoriesCallback.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..596f74bbaeaeb1a22bfddaa32828ec24e4b11176
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessoriesCallback.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++interface IAccessoriesCallback {
++  oneway void onAccessoryAdded(vendor.lineage.accessories.IAccessory accessory);
++  oneway void onAccessoryRemoved(vendor.lineage.accessories.IAccessory accessory);
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessory.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessory.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..665db8d473a5c762d2eb3eb57fe594f635214741
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessory.aidl
+@@ -0,0 +1,30 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++interface IAccessory {
++  vendor.lineage.accessories.AccessoryInfo getAccessoryInfo();
++  oneway void setCallback(@nullable vendor.lineage.accessories.IAccessoryCallback callback);
++  oneway void setDataLinkStatus(in @nullable vendor.lineage.accessories.DataLinkStatus dataLinkStatus);
++  void setEnabled(boolean enabled);
++}
+diff --git a/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessoryCallback.aidl b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessoryCallback.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..bb2965608d38b9b240215db5a09e9461b87aebce
+--- /dev/null
++++ b/accessories/aidl/aidl_api/vendor.lineage.accessories/current/vendor/lineage/accessories/IAccessoryCallback.aidl
+@@ -0,0 +1,28 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++///////////////////////////////////////////////////////////////////////////////
++// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
++///////////////////////////////////////////////////////////////////////////////
++
++// This file is a snapshot of an AIDL file. Do not edit it manually. There are
++// two cases:
++// 1). this is a frozen version file - do not edit this in any case.
++// 2). this is a 'current' file. If you make a backwards compatible change to
++//     the interface (from the latest frozen version), the build system will
++//     prompt you to update this file with `m <name>-update-api`.
++//
++// You must not make a backward incompatible change to any AIDL file built
++// with the aidl_interface module type with versions property set. The module
++// type is used to build AIDL files in a way that they can be used across
++// independently updatable components of the system. If a device is shipped
++// with such a backward incompatible change, it has a high risk of breaking
++// later when a module using the interface is updated, e.g., Mainline modules.
++
++package vendor.lineage.accessories;
++@VintfStability
++interface IAccessoryCallback {
++  oneway void onAccessoryInfoUpdated(in vendor.lineage.accessories.AccessoryInfo accessoryInfo);
++  oneway void onRequestDataLinkConnection();
++}
+diff --git a/accessories/aidl/support/Accessories.cpp b/accessories/aidl/support/Accessories.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..409a8822fd2eb4b7cd46f41af38a157cc1a78a04
+--- /dev/null
++++ b/accessories/aidl/support/Accessories.cpp
+@@ -0,0 +1,110 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <aidl/vendor/lineage/accessories/Accessories.h>
++
++#define LOG_TAG "Accessories"
++
++#include <aidl/vendor/lineage/accessories/Accessory.h>
++#include <android-base/logging.h>
++#include <algorithm>
++
++namespace aidl {
++namespace vendor {
++namespace lineage {
++namespace accessories {
++
++::ndk::ScopedAStatus Accessories::getAccessories(
++        std::vector<std::shared_ptr<IAccessory>>* _aidl_return) {
++    std::lock_guard lock(mMutex);
++
++    for (const auto& accessory : mAccessories) {
++        _aidl_return->push_back(accessory);
++    }
++
++    return ::ndk::ScopedAStatus::ok();
++}
++
++::ndk::ScopedAStatus Accessories::setCallback(
++        const std::shared_ptr<IAccessoriesCallback>& callback) {
++    std::vector<std::shared_ptr<Accessory>> accessories;
++    {
++        std::lock_guard lock(mMutex);
++        mCallback = callback;
++        if (mCallback != nullptr) {
++            accessories = mAccessories;
++        }
++    }
++
++    // Send all already-present accessories outside the lock
++    if (callback != nullptr) {
++        for (const auto& accessory : accessories) {
++            callback->onAccessoryAdded(accessory);
++        }
++    }
++
++    return ::ndk::ScopedAStatus::ok();
++}
++
++binder_status_t Accessories::dump(int fd, const char** args, uint32_t numArgs) {
++    std::vector<std::shared_ptr<Accessory>> accessories;
++    {
++        std::lock_guard lock(mMutex);
++        accessories = mAccessories;
++    }
++
++    dprintf(fd, "Accessories:\n");
++    for (const auto& accessory : accessories) {
++        accessory->dump(fd, args, numArgs);
++    }
++
++    return STATUS_OK;
++}
++
++void Accessories::addAccessory(const std::shared_ptr<Accessory>& accessory) {
++    if (accessory == nullptr) {
++        return;
++    }
++
++    std::shared_ptr<IAccessoriesCallback> callback;
++    {
++        std::lock_guard lock(mMutex);
++        if (std::find(mAccessories.begin(), mAccessories.end(), accessory) != mAccessories.end()) {
++            return;
++        }
++        mAccessories.push_back(accessory);
++        callback = mCallback;
++    }
++
++    if (callback != nullptr) {
++        callback->onAccessoryAdded(accessory);
++    }
++}
++
++void Accessories::removeAccessory(const std::shared_ptr<Accessory>& accessory) {
++    if (accessory == nullptr) {
++        return;
++    }
++
++    std::shared_ptr<IAccessoriesCallback> callback;
++    {
++        std::lock_guard lock(mMutex);
++        auto it = std::remove(mAccessories.begin(), mAccessories.end(), accessory);
++        if (it == mAccessories.end()) {
++            return;
++        }
++        mAccessories.erase(it, mAccessories.end());
++        callback = mCallback;
++    }
++
++    if (callback != nullptr) {
++        callback->onAccessoryRemoved(accessory);
++    }
++}
++
++}  // namespace accessories
++}  // namespace lineage
++}  // namespace vendor
++}  // namespace aidl
+diff --git a/accessories/aidl/support/Accessory.cpp b/accessories/aidl/support/Accessory.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..0a1ec3cfaa5dea09bf2cf060276660df1ddf4d96
+--- /dev/null
++++ b/accessories/aidl/support/Accessory.cpp
+@@ -0,0 +1,135 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <aidl/vendor/lineage/accessories/Accessory.h>
++
++#define LOG_TAG "Accessory"
++
++#include <android-base/logging.h>
++
++namespace aidl {
++namespace vendor {
++namespace lineage {
++namespace accessories {
++
++::ndk::ScopedAStatus Accessory::getAccessoryInfo(AccessoryInfo* _aidl_return) {
++    std::lock_guard<std::mutex> lock(mMutex);
++    *_aidl_return = mAccessoryInfo;
++    return ::ndk::ScopedAStatus::ok();
++}
++
++::ndk::ScopedAStatus Accessory::setCallback(const std::shared_ptr<IAccessoryCallback>& callback) {
++    AccessoryInfo accessoryInfo;
++    bool sendPendingDataLinkConnectionRequest = false;
++    {
++        std::lock_guard<std::mutex> lock(mMutex);
++
++        mCallback = callback;
++
++        if (mCallback != nullptr) {
++            accessoryInfo = mAccessoryInfo;
++            sendPendingDataLinkConnectionRequest = mPendingDataLinkConnectionRequest;
++            mPendingDataLinkConnectionRequest = false;
++        }
++    }
++
++    // Invoke Binder IPC outside the lock
++    if (callback != nullptr) {
++        // Notify the callback of all the accessory info
++        callback->onAccessoryInfoUpdated(accessoryInfo);
++
++        // Honor the pending requests
++        if (sendPendingDataLinkConnectionRequest) {
++            callback->onRequestDataLinkConnection();
++        }
++    }
++
++    return ::ndk::ScopedAStatus::ok();
++}
++
++::ndk::ScopedAStatus Accessory::setDataLinkStatus(
++        const std::optional<DataLinkStatus>& dataLinkStatus) {
++    {
++        std::lock_guard<std::mutex> lock(mMutex);
++        mDataLinkStatus = dataLinkStatus;
++    }
++
++    // Invoke subclass hook outside the lock
++    onDataLinkStatusUpdated(dataLinkStatus);
++
++    return ::ndk::ScopedAStatus::ok();
++}
++
++binder_status_t Accessory::dump(int fd, const char** /*args*/, uint32_t /*numArgs*/) {
++    ::ndk::ScopedAStatus ret;
++
++    AccessoryInfo accessoryInfo;
++    std::optional<DataLinkStatus> dataLinkStatus;
++    {
++        std::lock_guard<std::mutex> lock(mMutex);
++        accessoryInfo = mAccessoryInfo;
++        dataLinkStatus = mDataLinkStatus;
++    }
++
++    // Accessory info
++    dprintf(fd, "Accessory:\n");
++    dprintf(fd, "  id: %s\n", accessoryInfo.id.c_str());
++    dprintf(fd, "  type: %d\n", static_cast<int>(accessoryInfo.type));
++    dprintf(fd, "  supports toggling: %d\n", accessoryInfo.supportsToggling);
++    dprintf(fd, "  status: %d\n", static_cast<int>(accessoryInfo.status));
++    if (accessoryInfo.dataLinkInfo.has_value()) {
++        dprintf(fd, "  data link type: %d\n", static_cast<int>(accessoryInfo.dataLinkInfo->type));
++        dprintf(fd, "  data link ID: %s\n", accessoryInfo.dataLinkInfo->id.c_str());
++    }
++    dprintf(fd, "  display name: %s\n", accessoryInfo.displayName.c_str());
++    if (accessoryInfo.batteryInfo.has_value()) {
++        dprintf(fd, "  battery status: %d\n", static_cast<int>(accessoryInfo.batteryInfo->status));
++        dprintf(fd, "  battery level: %d\n", accessoryInfo.batteryInfo->levelPercentage);
++    }
++    dprintf(fd, "  firmware version: %s\n", accessoryInfo.firmwareVersion.value_or("").c_str());
++
++    // Data link status
++    dprintf(fd, "  data link connected: %s\n", dataLinkStatus ? "true" : "false");
++    if (dataLinkStatus.has_value()) {
++        if (dataLinkStatus->displayName.has_value()) {
++            dprintf(fd, "  data link display name: %s\n", dataLinkStatus->displayName->c_str());
++        }
++        if (dataLinkStatus->batteryInfo.has_value()) {
++            dprintf(fd, "  data link battery status: %d\n",
++                    static_cast<int>(dataLinkStatus->batteryInfo->status));
++            dprintf(fd, "  data link battery level: %d\n",
++                    dataLinkStatus->batteryInfo->levelPercentage);
++        }
++        if (dataLinkStatus->firmwareVersion.has_value()) {
++            dprintf(fd, "  data link firmware version: %s\n",
++                    dataLinkStatus->firmwareVersion->c_str());
++        }
++    }
++
++    return STATUS_OK;
++}
++
++std::optional<DataLinkStatus> Accessory::getDataLinkStatus() const {
++    std::lock_guard<std::mutex> lock(mMutex);
++    return mDataLinkStatus;
++}
++
++void Accessory::onRequestDataLinkConnection() {
++    std::shared_ptr<IAccessoryCallback> callback;
++    {
++        std::lock_guard<std::mutex> lock(mMutex);
++        callback = mCallback;
++        mPendingDataLinkConnectionRequest = (callback == nullptr);
++    }
++
++    if (callback != nullptr) {
++        callback->onRequestDataLinkConnection();
++    }
++}
++
++}  // namespace accessories
++}  // namespace lineage
++}  // namespace vendor
++}  // namespace aidl
+diff --git a/accessories/aidl/support/Android.bp b/accessories/aidl/support/Android.bp
+new file mode 100644
+index 0000000000000000000000000000000000000000..936a19a0b792dba0308fb6274239a533c5613e6f
+--- /dev/null
++++ b/accessories/aidl/support/Android.bp
+@@ -0,0 +1,30 @@
++//
++// SPDX-FileCopyrightText: The LineageOS Project
++// SPDX-License-Identifier: Apache-2.0
++//
++
++cc_library_shared {
++    name: "vendor.lineage.accessories-support-ndk",
++    vendor: true,
++    srcs: [
++        "Accessories.cpp",
++        "Accessory.cpp",
++        "UeventListener.cpp",
++    ],
++    shared_libs: [
++        "libbase",
++        "libbinder_ndk",
++        "libcutils",
++        "vendor.lineage.accessories-V1-ndk",
++    ],
++    export_include_dirs: ["include"],
++    export_shared_lib_headers: ["vendor.lineage.accessories-V1-ndk"],
++}
++
++cc_defaults {
++    name: "vendor.lineage.accessories-support-ndk-defaults",
++    shared_libs: [
++        "vendor.lineage.accessories-V1-ndk",
++        "vendor.lineage.accessories-support-ndk",
++    ],
++}
+diff --git a/accessories/aidl/support/UeventListener.cpp b/accessories/aidl/support/UeventListener.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..d1c493cc5d2eccd61719452d372120a70398d8be
+--- /dev/null
++++ b/accessories/aidl/support/UeventListener.cpp
+@@ -0,0 +1,132 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#include <aidl/vendor/lineage/accessories/UeventListener.h>
++
++#define LOG_TAG "UeventListener"
++
++#include <android-base/logging.h>
++#include <cutils/uevent.h>
++#include <poll.h>
++#include <sys/eventfd.h>
++#include <unistd.h>
++
++namespace aidl {
++namespace vendor {
++namespace lineage {
++namespace accessories {
++
++static constexpr int kUeventBufferSize = 64 * 1024;
++static constexpr size_t kUeventMessageSize = 4096;
++
++UeventListener::UeventListener(const std::string& match,
++                               std::function<void(const Environment&)> callback)
++    : mMatch(match),
++      mCallback(callback),
++      mStopFd(::eventfd(0, EFD_CLOEXEC | EFD_NONBLOCK)),
++      mRunning(false) {}
++
++UeventListener::~UeventListener() {
++    stop();
++
++    ::close(mStopFd);
++}
++
++void UeventListener::start() {
++    std::lock_guard lock(mMutex);
++
++    if (mRunning) {
++        return;
++    }
++
++    // Clear the current thread regardless of its state
++    if (mThread.joinable()) {
++        mThread.join();
++    }
++
++    mRunning = true;
++
++    mThread = std::thread([this]() {
++        int fd = uevent_open_socket(kUeventBufferSize, true);
++        if (fd < 0) {
++            LOG(ERROR) << "Failed to open uevent socket: " << strerror(errno);
++            mRunning = false;
++            return;
++        }
++
++        struct pollfd fds[] = {
++                {.fd = fd, .events = POLLIN},
++                {.fd = mStopFd, .events = POLLIN},
++        };
++        char buffer[kUeventMessageSize];
++
++        while (mRunning) {
++            int rc = ::poll(fds, 2, -1);
++            if (rc < 0) {
++                if (errno == EINTR) {
++                    continue;
++                }
++                LOG(ERROR) << "poll failed: " << strerror(errno);
++                break;
++            }
++
++            if (!(fds[0].revents & POLLIN)) {
++                continue;
++            }
++
++            ssize_t length = uevent_kernel_multicast_recv(fd, buffer, sizeof(buffer) - 1);
++            if (length <= 0) {
++                continue;
++            }
++            buffer[length] = '\0';
++
++            // The message is a sequence of NUL terminated strings, the first being the header
++            Environment environment;
++            bool matches = false;
++            for (const char* entry = buffer + strlen(buffer) + 1; entry < buffer + length;
++                 entry += strlen(entry) + 1) {
++                std::string pair(entry);
++                if (pair == mMatch) {
++                    matches = true;
++                }
++
++                size_t separator = pair.find('=');
++                if (separator != std::string::npos) {
++                    environment[pair.substr(0, separator)] = pair.substr(separator + 1);
++                }
++            }
++
++            // The client may not want updates anymore
++            if (matches && mRunning) {
++                mCallback(environment);
++            }
++        }
++
++        ::close(fd);
++    });
++}
++
++void UeventListener::stop() {
++    std::lock_guard lock(mMutex);
++
++    mRunning = false;
++
++    uint64_t value = 1;
++    if (::write(mStopFd, &value, sizeof(value)) < 0) {
++        LOG(ERROR) << "Failed to wake up the listener thread: " << strerror(errno);
++    }
++
++    if (mThread.joinable()) {
++        mThread.join();
++    }
++
++    // Drain the event, so that the listener can be restarted
++    (void)::read(mStopFd, &value, sizeof(value));
++}
++
++}  // namespace accessories
++}  // namespace lineage
++}  // namespace vendor
++}  // namespace aidl
+diff --git a/accessories/aidl/support/include/aidl/vendor/lineage/accessories/Accessories.h b/accessories/aidl/support/include/aidl/vendor/lineage/accessories/Accessories.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..84e5f83d52b33883b319e1fb2071e0e069737cf1
+--- /dev/null
++++ b/accessories/aidl/support/include/aidl/vendor/lineage/accessories/Accessories.h
+@@ -0,0 +1,60 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#pragma once
++
++#include <aidl/vendor/lineage/accessories/Accessory.h>
++#include <aidl/vendor/lineage/accessories/BnAccessories.h>
++#include <mutex>
++#include <vector>
++
++namespace aidl {
++namespace vendor {
++namespace lineage {
++namespace accessories {
++
++/**
++ * Base IAccessories class with helper methods. Thread-safe!
++ */
++class Accessories : public BnAccessories {
++  public:
++    Accessories() = default;
++    Accessories(const Accessories&) = delete;
++
++    ::ndk::ScopedAStatus getAccessories(
++            ::std::vector<::std::shared_ptr<IAccessory>>* _aidl_return) override;
++    ::ndk::ScopedAStatus setCallback(
++            const ::std::shared_ptr<IAccessoriesCallback>& callback) override;
++
++    binder_status_t dump(int fd, const char** args, uint32_t numArgs) override;
++
++  protected:
++    /**
++     * Add an accessory to the list of accessories. Will also take care of calling the callback.
++     *
++     * @param accessory The accessory to add
++     */
++    void addAccessory(const ::std::shared_ptr<Accessory>& accessory);
++
++    /**
++     * Remove an accessory from the list of accessories. Will also take care of calling the
++     * callback.
++     *
++     * @param accessory The accessory to remove
++     */
++    void removeAccessory(const ::std::shared_ptr<Accessory>& accessory);
++
++  private:
++    mutable ::std::mutex mMutex;
++
++    ::std::vector<::std::shared_ptr<Accessory>> mAccessories;
++
++    ::std::shared_ptr<IAccessoriesCallback> mCallback;
++};
++
++}  // namespace accessories
++}  // namespace lineage
++}  // namespace vendor
++}  // namespace aidl
+diff --git a/accessories/aidl/support/include/aidl/vendor/lineage/accessories/Accessory.h b/accessories/aidl/support/include/aidl/vendor/lineage/accessories/Accessory.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..d0f9cec312c03afbdf5ac71c2c743ee8488b7fcc
+--- /dev/null
++++ b/accessories/aidl/support/include/aidl/vendor/lineage/accessories/Accessory.h
+@@ -0,0 +1,94 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#pragma once
++
++#include <aidl/vendor/lineage/accessories/BnAccessory.h>
++#include <mutex>
++
++namespace aidl {
++namespace vendor {
++namespace lineage {
++namespace accessories {
++
++/**
++ * Base accessory class with helper methods.
++ */
++class Accessory : public BnAccessory {
++  public:
++    Accessory() = default;
++    Accessory(const Accessory&) = delete;
++
++    ::ndk::ScopedAStatus getAccessoryInfo(AccessoryInfo* _aidl_return) override;
++    ::ndk::ScopedAStatus setCallback(
++            const ::std::shared_ptr<IAccessoryCallback>& callback) override;
++    ::ndk::ScopedAStatus setDataLinkStatus(
++            const std::optional<DataLinkStatus>& dataLinkStatus) override;
++
++    binder_status_t dump(int fd, const char** args, uint32_t numArgs) override;
++
++  protected:
++    /**
++     * Update the accessory information object, then notify the framework.
++     *
++     * The updater function will be run while holding the data lock.
++     *
++     * @tparam Fn The updater function type
++     * @param updater The updater function
++     */
++    template <typename Fn>
++    void updateAccessoryInfo(Fn&& updater) {
++        AccessoryInfo infoCopy;
++        std::shared_ptr<IAccessoryCallback> callback;
++
++        {
++            std::lock_guard<std::mutex> lock(mMutex);
++            updater(mAccessoryInfo);
++            infoCopy = mAccessoryInfo;
++            callback = mCallback;
++        }
++
++        if (callback != nullptr) {
++            callback->onAccessoryInfoUpdated(infoCopy);
++        }
++    }
++
++    /**
++     * Call this to ask the framework to connect to the accessory.
++     *
++     * If the callback isn't set, the request will be cached: The last request will be remembered.
++     */
++    void onRequestDataLinkConnection();
++
++    /**
++     * Get the last data link status value.
++     *
++     * @return The data link status
++     */
++    std::optional<DataLinkStatus> getDataLinkStatus() const;
++
++    /**
++     * Called when the data link status has been changed.
++     *
++     * It is optional to override this if the data link mechanism will never be used by this
++     * accessory.
++     */
++    virtual void onDataLinkStatusUpdated(const std::optional<DataLinkStatus>& /*dataLinkStatus*/) {}
++
++  private:
++    mutable ::std::mutex mMutex;
++
++    AccessoryInfo mAccessoryInfo;
++
++    ::std::shared_ptr<IAccessoryCallback> mCallback;
++    ::std::optional<DataLinkStatus> mDataLinkStatus;
++
++    bool mPendingDataLinkConnectionRequest = false;
++};
++
++}  // namespace accessories
++}  // namespace lineage
++}  // namespace vendor
++}  // namespace aidl
+diff --git a/accessories/aidl/support/include/aidl/vendor/lineage/accessories/UeventListener.h b/accessories/aidl/support/include/aidl/vendor/lineage/accessories/UeventListener.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..f937741acab291c928edb6a4c85b6912b8bf221b
+--- /dev/null
++++ b/accessories/aidl/support/include/aidl/vendor/lineage/accessories/UeventListener.h
+@@ -0,0 +1,51 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++#pragma once
++
++#include <atomic>
++#include <functional>
++#include <map>
++#include <mutex>
++#include <string>
++#include <thread>
++
++namespace aidl {
++namespace vendor {
++namespace lineage {
++namespace accessories {
++
++/**
++ * Listens to kernel uevents containing the given KEY=VALUE pair.
++ * Once a matching uevent is received, the callback function is called with its environment.
++ */
++class UeventListener {
++  public:
++    using Environment = std::map<std::string, std::string>;
++
++    UeventListener() = delete;
++    UeventListener(const UeventListener&) = delete;
++    UeventListener(const std::string& match, std::function<void(const Environment&)> callback);
++
++    ~UeventListener();
++
++    void start();
++    void stop();
++
++  private:
++    std::string mMatch;
++    std::function<void(const Environment&)> mCallback;
++
++    int mStopFd;
++
++    std::atomic<bool> mRunning;
++    std::thread mThread;
++    std::mutex mMutex;
++};
++
++}  // namespace accessories
++}  // namespace lineage
++}  // namespace vendor
++}  // namespace aidl
+diff --git a/accessories/aidl/vendor/lineage/accessories/AccessoryInfo.aidl b/accessories/aidl/vendor/lineage/accessories/AccessoryInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b9ce594fff627afc35bb3b8d7bcbf7462227095
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/AccessoryInfo.aidl
+@@ -0,0 +1,74 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++import vendor.lineage.accessories.AccessoryStatus;
++import vendor.lineage.accessories.AccessoryType;
++import vendor.lineage.accessories.BatteryInfo;
++import vendor.lineage.accessories.DataLinkInfo;
++
++/**
++ * Information about an accessory.
++ */
++@VintfStability
++parcelable AccessoryInfo {
++    /**
++     * The unique identifier for this accessory.
++     *
++     * This ID must be unique and stable across reboots, since it will be used to also store user
++     * preferences regarding the accessory.
++     *
++     * It might be a good idea to namespace the ID with the following format, all lowercase:
++     * <accessory type>:<connection protocol>[:<protocol unique identifier(s)>]
++     *
++     * For example, a USB keyboard might use the following ID: "keyboard:usb:1234:5678"
++     * An active pen connected to the device using an internal port could use: "pen:internal:1"
++     */
++    String id;
++
++    /**
++     * The type of the device.
++     */
++    AccessoryType type;
++
++    /**
++     * Whether the accessory can be enabled or disabled while connected.
++     * If true, IAccessory.setEnabled must be implemented.
++     */
++    boolean supportsToggling;
++
++    /**
++     * The current accessory status.
++     */
++    AccessoryStatus status;
++
++    /**
++     * The information of the data link. The framework will associate this data link with the
++     * accessory, and will report back to the vendor implementation the connection status and some
++     * information derived from the protocol.
++     *
++     * The framework will not initiate a connection just by defining this field,
++     * IAccessoryCallback.onRequestDataLinkConnection must be called to do that.
++     *
++     * Setting this to null will remove the association between the accessory and the data link.
++     */
++    @nullable DataLinkInfo dataLinkInfo;
++
++    /**
++     * A user friendly name for the accessory.
++     */
++    String displayName;
++
++    /**
++     * The current battery information of the accessory, null if not known.
++     */
++    @nullable BatteryInfo batteryInfo;
++
++    /**
++     * The firmware version of the accessory, null if not known.
++     */
++    @nullable String firmwareVersion;
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/AccessoryStatus.aidl b/accessories/aidl/vendor/lineage/accessories/AccessoryStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..f493f76d759b58d47dff18b94ccc04a294ebc6a2
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/AccessoryStatus.aidl
+@@ -0,0 +1,27 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++/**
++ * The status of an accessory.
++ */
++@VintfStability
++enum AccessoryStatus {
++    /**
++     * The accessory is not connected.
++     */
++    DISCONNECTED,
++
++    /**
++     * The device is connected but disabled.
++     */
++    DISABLED,
++
++    /**
++     * The device is connected and enabled.
++     */
++    ENABLED,
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/AccessoryType.aidl b/accessories/aidl/vendor/lineage/accessories/AccessoryType.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..1a774c2fb46fb136226027e2e4de76d63599c3cc
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/AccessoryType.aidl
+@@ -0,0 +1,22 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++/**
++ * Accessory types.
++ */
++@VintfStability
++enum AccessoryType {
++    /**
++     * A physical keyboard.
++     */
++    KEYBOARD,
++
++    /**
++     * An active touchscreen pen.
++     */
++    ACTIVE_PEN,
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/BatteryInfo.aidl b/accessories/aidl/vendor/lineage/accessories/BatteryInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..b2e4965a56ab28b0fbaa2d5ea96608977e7d312c
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/BatteryInfo.aidl
+@@ -0,0 +1,30 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++import vendor.lineage.accessories.BatteryStatus;
++
++/**
++ * Battery information for an accessory.
++ */
++@VintfStability
++parcelable BatteryInfo {
++    /**
++     * The battery level is unknown.
++     */
++    const int BATTERY_LEVEL_UNKNOWN = -1;
++
++    /**
++     * The current battery status.
++     */
++    BatteryStatus status;
++
++    /**
++     * The battery level of the device.
++     * This value is in the range [0, 100] or BatteryInfo.BATTERY_LEVEL_UNKNOWN if unknown.
++     */
++    int levelPercentage;
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/BatteryStatus.aidl b/accessories/aidl/vendor/lineage/accessories/BatteryStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..016323f5fa82829fbd8a44b4ceef02c6ffc661e8
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/BatteryStatus.aidl
+@@ -0,0 +1,35 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++/**
++ * Accessory's battery status
++ */
++@VintfStability
++enum BatteryStatus {
++    /**
++     * The battery status is unknown.
++     */
++    UNKNOWN,
++
++    /**
++     * The battery is charging.
++     * Battery flow is >0mA.
++     */
++    CHARGING,
++
++    /**
++     * The battery is discharging.
++     * Battery flow is <0mA.
++     */
++    DISCHARGING,
++
++    /**
++     * The device is not charging nor discharging its battery.
++     * Battery flow is ~0mA.
++     */
++    NOT_CHARGING,
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/DataLinkInfo.aidl b/accessories/aidl/vendor/lineage/accessories/DataLinkInfo.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..b8c56a048c71370799ef3ef631cc64cd1ff0bb4e
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/DataLinkInfo.aidl
+@@ -0,0 +1,24 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++import vendor.lineage.accessories.DataLinkType;
++
++/**
++ * Information about the link used to exchange data with an accessory.
++ */
++@VintfStability
++parcelable DataLinkInfo {
++    /**
++     * The type of the link.
++     */
++    DataLinkType type;
++
++    /**
++     * The data link ID of the accessory, see DataLinkType for its format.
++     */
++    String id;
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/DataLinkStatus.aidl b/accessories/aidl/vendor/lineage/accessories/DataLinkStatus.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..280e2a326923f7cc08a16de10d3a12565f43f9ef
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/DataLinkStatus.aidl
+@@ -0,0 +1,32 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++import vendor.lineage.accessories.BatteryInfo;
++
++/**
++ * Information regarding the data link managed by the framework.
++ *
++ * The vendor implementation has the final word on what is the correct data to display.
++ */
++@VintfStability
++parcelable DataLinkStatus {
++    /**
++     * A user friendly name for the accessory, usually a specific name specified by the user or the
++     * name reported by the device.
++     */
++    @nullable String displayName;
++
++    /**
++     * The current battery information reported by the data link.
++     */
++    @nullable BatteryInfo batteryInfo;
++
++    /**
++     * The firmware version of the accessory, if known.
++     */
++    @nullable String firmwareVersion;
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/DataLinkType.aidl b/accessories/aidl/vendor/lineage/accessories/DataLinkType.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..5abcc12647fcac1775e26c9198bb2d243572628e
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/DataLinkType.aidl
+@@ -0,0 +1,22 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++/**
++ * The link used to exchange data with an accessory.
++ */
++@VintfStability
++enum DataLinkType {
++    /**
++     * Bluetooth Low Energy. The ID is the Bluetooth address, in the "XX:XX:XX:XX:XX:XX" format.
++     */
++    BLUETOOTH_LE,
++
++    /**
++     * USB. The ID is the USB vendor and product ID, in the "XXXX:XXXX" hex format.
++     */
++    USB,
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/IAccessories.aidl b/accessories/aidl/vendor/lineage/accessories/IAccessories.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..6f8c42b14a2ea5a752264834593be697da5370f1
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/IAccessories.aidl
+@@ -0,0 +1,33 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++import vendor.lineage.accessories.IAccessory;
++import vendor.lineage.accessories.IAccessoriesCallback;
++
++/**
++ * An interface for managing accessories.
++ */
++@VintfStability
++interface IAccessories {
++    /**
++     * Get the current list of accessories.
++     *
++     * @return The current list of accessories
++     */
++    IAccessory[] getAccessories();
++
++    /**
++     * Set the callback that will receive accessory events.
++     *
++     * The callback will also receive all accessories through the
++     * IAccessoriesCallback.onAccessoryAdded method as soon as the callback is registered.
++     *
++     * @param callback The callback to register. If a previous callback was set, it will be
++     *                 replaced. Can be null to remove the callback
++     */
++    oneway void setCallback(@nullable IAccessoriesCallback callback);
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/IAccessoriesCallback.aidl b/accessories/aidl/vendor/lineage/accessories/IAccessoriesCallback.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..e093ccd58b9ad2712534dc5986fcad96ca6e42f1
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/IAccessoriesCallback.aidl
+@@ -0,0 +1,33 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++import vendor.lineage.accessories.IAccessory;
++
++/**
++ * Callback for accessories information updates.
++ */
++@VintfStability
++oneway interface IAccessoriesCallback {
++    /**
++     * Called when an accessory is added.
++     *
++     * This method will be called for all accessories during the callback registration.
++     *
++     * @param accessory The accessory interface
++     */
++    void onAccessoryAdded(IAccessory accessory);
++
++    /**
++     * Called when an accessory is removed.
++     *
++     * The accessory must be forgotten by the client and any reference to the interface
++     * must be dropped.
++     *
++     * @param accessory The removed accessory interface
++     */
++    void onAccessoryRemoved(IAccessory accessory);
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/IAccessory.aidl b/accessories/aidl/vendor/lineage/accessories/IAccessory.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..662c0648d71ecdf206460c1e1ff11e552baab22a
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/IAccessory.aidl
+@@ -0,0 +1,56 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++import vendor.lineage.accessories.AccessoryInfo;
++import vendor.lineage.accessories.AccessoryStatus;
++import vendor.lineage.accessories.BatteryInfo;
++import vendor.lineage.accessories.DataLinkStatus;
++import vendor.lineage.accessories.IAccessoryCallback;
++
++/**
++ * Interface for interacting with an accessory.
++ */
++@VintfStability
++interface IAccessory {
++    /**
++     * Get the accessory information.
++     *
++     * @return The accessory information
++     */
++    AccessoryInfo getAccessoryInfo();
++
++    /**
++     * Set the callback to receive accessory status updates.
++     *
++     * The callback will also receive all accessory information through the available methods as
++     * soon as the callback is registered.
++     *
++     * @param callback The callback to register. If a previous callback was set, it will be
++     *                 replaced. Can be null to remove the callback
++     */
++    oneway void setCallback(@nullable IAccessoryCallback callback);
++
++    /**
++     * Set the status of the data link connection.
++     *
++     * The framework will keep the vendor implementation updated about whether it's connected or
++     * not, and some information that the implementation may use.
++     *
++     * @param dataLinkStatus The data link status, null if not connected through a data link
++     */
++    oneway void setDataLinkStatus(in @nullable DataLinkStatus dataLinkStatus);
++
++    /**
++     * Set the accessory enabled state.
++     *
++     * @param enabled True to enable the accessory, false to disable it
++     * @throw EX_UNSUPPORTED_OPERATION if either the accessory or the current state does not support
++     *        toggling
++     * @see AccessoryInfo.supportsToggling
++     */
++    void setEnabled(boolean enabled);
++}
+diff --git a/accessories/aidl/vendor/lineage/accessories/IAccessoryCallback.aidl b/accessories/aidl/vendor/lineage/accessories/IAccessoryCallback.aidl
+new file mode 100644
+index 0000000000000000000000000000000000000000..b0f2d8df0007d8fdf1065c57796c22d614fa04d0
+--- /dev/null
++++ b/accessories/aidl/vendor/lineage/accessories/IAccessoryCallback.aidl
+@@ -0,0 +1,30 @@
++/*
++ * SPDX-FileCopyrightText: The LineageOS Project
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package vendor.lineage.accessories;
++
++import vendor.lineage.accessories.AccessoryInfo;
++import vendor.lineage.accessories.DataLinkInfo;
++
++/**
++ * Callback for accessory information updates.
++ */
++@VintfStability
++oneway interface IAccessoryCallback {
++    /**
++     * Called when the accessory's information is updated.
++     *
++     * @param accessoryInfo The updated information of the device
++     */
++    void onAccessoryInfoUpdated(in AccessoryInfo accessoryInfo);
++
++    /**
++     * Called when an attempt to connect to the device via the provided data link should be made.
++     *
++     * The implementation must provide valid data link information in the accessory information
++     * before calling this method.
++     */
++    void onRequestDataLinkConnection();
++}

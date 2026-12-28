@@ -1,0 +1,46 @@
+diff --git a/AndroidProducts.mk b/AndroidProducts.mk
+index a60ebafffdc86c923324564a370279dabb2c7533..77dc05a502b27ef1dc84e4821575109e83f5f0c1 100644
+--- a/AndroidProducts.mk
++++ b/AndroidProducts.mk
+@@ -4,4 +4,4 @@
+ #
+ 
+ PRODUCT_MAKEFILES := \
+-    $(LOCAL_DIR)/lineage_dodge.mk
++    $(LOCAL_DIR)/voltage_dodge.mk
+diff --git a/overlay-lineage/frameworks/base/core/res/res/values/voltage_config.xml b/overlay-lineage/frameworks/base/core/res/res/values/voltage_config.xml
+new file mode 100644
+index 0000000000000000000000000000000000000000..059e5c1dedd6463db4e347bcaf7f15504a099e6d
+--- /dev/null
++++ b/overlay-lineage/frameworks/base/core/res/res/values/voltage_config.xml
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="utf-8"?>
++<resources>
++    <string-array name="config_deviceKeyHandlerLibs" translatable="false">
++        <item>/system_ext/app/KeyHandler/KeyHandler.apk</item>
++    </string-array>
++    <string-array name="config_deviceKeyHandlerClasses" translatable="false">
++        <item>org.lineageos.settings.device.KeyHandler</item>
++    </string-array>
++</resources>
+diff --git a/lineage_dodge.mk b/voltage_dodge.mk
+similarity index 86%
+rename from lineage_dodge.mk
+rename to voltage_dodge.mk
+index 5d2a6e52083b4b38f0118ed8d5150275fe68044d..d42ddb0c3df339e2c5c322b44443a9d8496157d6 100644
+--- a/lineage_dodge.mk
++++ b/voltage_dodge.mk
+@@ -10,10 +10,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+ # Inherit from dodge device
+ $(call inherit-product, device/oneplus/dodge/device.mk)
+ 
+-# Inherit some common Lineage stuff.
+-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++# Inherit the VoltageOS phone configuration.
++$(call inherit-product, vendor/voltage/config/common_full_phone.mk)
+ 
+-PRODUCT_NAME := lineage_dodge
++PRODUCT_NAME := voltage_dodge
+ PRODUCT_DEVICE := dodge
+ PRODUCT_MANUFACTURER := OnePlus
+ PRODUCT_BRAND := OnePlus

@@ -1,0 +1,13 @@
+diff --git a/BoardConfigCommon.mk b/BoardConfigCommon.mk
+index f40ac62fa4a53660f88fe893d7162e7327b3cbf5..126ac300540d993df739e155a1ca2cdd698437ca 100644
+--- a/BoardConfigCommon.mk
++++ b/BoardConfigCommon.mk
+@@ -184,7 +184,7 @@ BOARD_USES_METADATA_PARTITION := true
+ 
+ # Partitions
+ BOARD_PRODUCTIMAGE_MINIMAL_PARTITION_RESERVED_SIZE := false
+--include vendor/lineage/config/BoardConfigReservedSize.mk
++include vendor/voltage/config/BoardConfigReservedSize.mk
+ BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
+ BOARD_DTBOIMG_PARTITION_SIZE := 25165824
+ BOARD_INIT_BOOT_IMAGE_PARTITION_SIZE := 8388608

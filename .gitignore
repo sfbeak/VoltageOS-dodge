@@ -1,0 +1,25 @@
+# Local Android checkouts and build products
+.repo/
+out/
+vendor/
+*.img
+*.bin
+*.apk
+*.apex
+*.jar
+*.zip
+*.log
+__pycache__/
+
+# Local signing files and authentication
+keys/
+*.pk8
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+*.avbpubkey
+.env
+.env.*
+hosts.yml

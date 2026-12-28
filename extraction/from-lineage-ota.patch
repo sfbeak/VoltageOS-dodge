@@ -1,0 +1,39 @@
+diff --git a/extract-files.py b/extract-files.py
+index 998e7ab4a4d37cc98747d42dd0413dc0760cc1bd..ee78d90c74894196cb83c9e82ce5908472402b68 100755
+--- a/extract-files.py
++++ b/extract-files.py
+@@ -15,9 +15,6 @@ from extract_utils.main import (
+     ExtractUtils,
+     ExtractUtilsModule,
+ )
+-from extract_utils_oplus import (
+-    add_generated_thermal_engine_config,
+-)
+ 
+ namespace_imports = [
+     'hardware/oplus',
+@@ -80,7 +77,8 @@ module = ExtractUtilsModule(
+     add_firmware_proprietary_file=True,
+ )
+ 
+-add_generated_thermal_engine_config(module)
++# The signed LineageOS OTA already contains the generated configs.
++module.add_proprietary_file('proprietary-files-thermal-engine.txt')
+ 
+ if __name__ == '__main__':
+     utils = ExtractUtils.device_with_common(
+diff --git a/proprietary-files-thermal-engine.txt b/proprietary-files-thermal-engine.txt
+index 2fb36c98fc1d47270bf858c3ad1c42fea6f8c2ea..a910b1a77e9bcfeff1d1ac87cc4876b347775ed6 100644
+--- a/proprietary-files-thermal-engine.txt
++++ b/proprietary-files-thermal-engine.txt
+@@ -1,8 +1,4 @@
+-## All proprietary files from this list, unless pinned and noted otherwise,
+-## are from OnePlus 13 (CPH2653_16.0.10.501(EX01)).
+-
+-# Thermal engine
++# Pre-generated files from lineage-24.0-20261222-nightly-dodge-signed.zip
+ odm/etc/temperature_profile/sys_thermal_control_config.xml
+-odm/etc/temperature_profile/sys_thermal_control_config.xml:vendor/etc/charger_cool_down.conf
+-system_ext/etc/horae/horae.conf;EXTRACT_ONLY
++vendor/etc/charger_cool_down.conf
+ vendor/etc/thermal-engine.conf
