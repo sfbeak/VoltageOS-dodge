@@ -1,10 +1,15 @@
 # VoltageOS 6.4 for OnePlus 13
 
-**Android 17 · dodge · UNOFFICIAL · 移植中**
+**Android 17 · dodge · UNOFFICIAL**
+
+> [!WARNING]
+> **仍在移植中，尚未进行实机测试。** 目前没有可供刷机的发布包。
+>
+> **Work in progress.** This port has not been tested on a physical OnePlus 13. No flashable build is available.
 
 一加 13 的非官方 VoltageOS 源码适配，重点关注国行 PJZ110。仓库提供可直接交给 Android Repo 的固定版本清单、四份源码补丁和本地核验工具。
 
-> **当前没有可刷写的发布包。** 已验证源码清单、补丁、厂商输入和产品选择。整机编译、启动、通话、相机、指纹、三段式开关和 OTA 升级仍待验证。
+源码清单、补丁、厂商输入和产品选择已核验，构建图检查（`m nothing`）已通过。整机编译、启动、通话、相机、指纹、三段式开关和 OTA 升级仍待验证。
 
 | 构建项 | 取值 |
 | --- | --- |
