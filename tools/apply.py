@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the four source patches to the pinned Android checkout."""
+"""Apply the source patches to the pinned Android checkout."""
 import argparse
 import subprocess
 import xml.etree.ElementTree as ET
@@ -12,14 +12,15 @@ parser.add_argument("--check", action="store_true", help="only report patch stat
 args = parser.parse_args()
 pins = {p.get("path", p.get("name")): p.get("revision")
         for p in ET.parse(port / "default.xml").findall("project")}
-targets = {
-    "device/oneplus/dodge": "dodge",
-    "device/oneplus/sm8750-common": "sm8750-common",
-    "hardware/oplus": "oplus",
-    "hardware/voltage/interfaces": "accessories",
-}
+targets = [
+    ("device/oneplus/dodge", "dodge"),
+    ("device/oneplus/sm8750-common", "sm8750-common"),
+    ("hardware/oplus", "oplus"),
+    ("hardware/oplus", "oplus-doze"),
+    ("hardware/voltage/interfaces", "accessories"),
+]
 pending = []
-for path, name in targets.items():
+for path, name in targets:
     directory = args.tree / path
     patch = port / "patches" / (name + ".patch")
     if not (directory / ".git").exists():

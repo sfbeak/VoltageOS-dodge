@@ -1,0 +1,25 @@
+diff --git a/packages/Doze/src/org/lineageos/settings/doze/PickupSensor.kt b/packages/Doze/src/org/lineageos/settings/doze/PickupSensor.kt
+index 675481526e19ce13da70c363693d6c1f0c0f00be..d8881a0293037fa1bb1be670a92a55d45b4a0358 100644
+--- a/packages/Doze/src/org/lineageos/settings/doze/PickupSensor.kt
++++ b/packages/Doze/src/org/lineageos/settings/doze/PickupSensor.kt
+@@ -13,4 +13,5 @@ import android.hardware.SensorManager
+ import android.os.PowerManager
+ import android.os.SystemClock
++import android.pocket.PocketManager
+ import android.util.Log
+ import android.view.Display
+@@ -22,4 +23,5 @@ class PickupSensor(
+     private val sensorValue: Float,
+ ) : SensorEventListener {
++    private val pocketManager = context.getSystemService(PocketManager::class.java)
+     private val powerManager = context.getSystemService(PowerManager::class.java)!!
+     private val wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, TAG)
+@@ -40,6 +42,7 @@ class PickupSensor(
+         if (event.values[0] == sensorValue) {
+             if (Utils.isPickUpSetToWake(context)) {
++                if (pocketManager?.isDeviceInPocket == true) return
+                 wakeLock.acquire(WAKELOCK_TIMEOUT_MS)
+-                powerManager.wakeUpWithProximityCheck(
++                powerManager.wakeUp(
+                     SystemClock.uptimeMillis(),
+                     PowerManager.WAKE_REASON_GESTURE,

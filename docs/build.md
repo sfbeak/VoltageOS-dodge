@@ -63,10 +63,14 @@ make -f "$PORT/tools/check-board.mk" check-board
     breakfast dodge userdebug || exit 1
     test "$TARGET_PRODUCT-$TARGET_RELEASE-$TARGET_BUILD_VARIANT" = voltage_dodge-cp2a-userdebug || exit 1
     m -j1 nothing || exit 1
-    m -j1 libinit_oplus KeyHandler KeyHandlerResTarget || exit 1
+    m -j1 libinit_oplus KeyHandler KeyHandlerResTarget OplusDoze || exit 1
     m -j1 kernel || exit 1
     m -j1 bacon || exit 1
 )
 ```
+
+如果原先已应用四份补丁，在相同的固定版本源码树上重新运行 `python3 "$PORT/tools/apply.py" .` 即可补上 OplusDoze 修复。可保留 `out/`，在上述编译环境中先执行 `m -j1 OplusDoze`，通过后再执行 `m -j1 bacon`。
+
+VoltageOS 没有 LineageOS 的 `wakeUpWithProximityCheck`。抬手亮屏改用 `PocketManager` 和 `PowerManager.wakeUp`。开启系统口袋模式且检测到入袋时跳过唤醒，关闭或缺少该服务时按普通手势唤醒。息屏脉冲仍走原有逻辑。实机测试需分别验证口袋模式开关、遮挡与无遮挡、抬手亮屏和息屏脉冲。
 
 完整编译成功后在 `out/target/product/dodge/` 核验 ZIP 结构、SHA-256、设备标识和分区清单。通过这些检查仍需单独进行实机验证。
